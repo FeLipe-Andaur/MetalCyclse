@@ -1,6 +1,6 @@
 # Propuesta visual de MetalCyclse
 
-Tercera revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
+Cuarta revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
 
 El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
@@ -18,8 +18,12 @@ Desde la raíz del repositorio.
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/?revision=3 en el navegador.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=4#opciones-footer en el navegador.
 
-## Opciones de navegación
+## Decisiones de diseño
 
-El selector superior permite comparar Deportiva, Emblema central y Flotante sobre la misma portada. Se verificó el cambio entre las tres opciones a 693 píxeles y el despliegue del menú móvil a 390 píxeles. El catálogo adopta grafito y rojo, con tarjetas oscuras y texto claro. La selección inicial Deportiva sirve como punto de partida para la revisión.
+La navbar flotante fue elegida por el usuario. La cuarta revisión incorpora footers Comercial, Marca protagonista y Compacto con selector junto al pie de página. Se comprobaron los tres cambios de selección y se revisaron las alternativas de marca y compacto a 390 píxeles, sin desbordamiento horizontal. Los datos de contacto siguen pendientes de confirmación.
+
+## Tecnología de la propuesta
+
+La vista previa utiliza HTML, CSS y JavaScript para revisar el diseño. El frontend final previsto utiliza Next.js con React, TypeScript, Tailwind CSS y componentes shadcn/ui. El backend ya utiliza Django 5.2 LTS. La integración del frontend y la API REST siguen pendientes.

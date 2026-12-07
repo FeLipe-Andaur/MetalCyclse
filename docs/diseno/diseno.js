@@ -150,21 +150,23 @@ movimientoReducido.addEventListener('change', () => {
 });
 actualizarPausa();
 
-// El selector sirve para revisar alternativas antes de integrar el diseño final.
-const descripcionesNavbar = {
-  deportiva: 'Marca a la izquierda, navegación en una franja inferior y línea roja.',
-  central: 'Logotipo centrado, enlaces debajo y una composición simétrica.',
-  flotante: 'Barra compacta sobre la carretera, con bordes suaves y navegación integrada.',
+
+const descripcionesFooter = {
+  comercial: 'Marca, categorías y contacto organizados en columnas.',
+  protagonista: 'Logotipo con mayor presencia, mensaje de marca y navegación editorial.',
+  compacto: 'Cierre breve con marca, enlaces y una llamada a explorar el catálogo.',
 };
-document.querySelectorAll('[data-navbar-option]').forEach((boton) => {
+// La alternativa elegida se muestra como un único pie de página accesible.
+document.querySelectorAll('[data-footer-option]').forEach((boton) => {
   boton.addEventListener('click', () => {
-    const opcion = boton.dataset.navbarOption;
-    document.body.dataset.navbar = opcion;
-    document.querySelectorAll('[data-navbar-option]').forEach((item) => {
+    const opcion = boton.dataset.footerOption;
+    document.querySelectorAll('[data-footer]').forEach((footer) => {
+      footer.hidden = footer.dataset.footer !== opcion;
+    });
+    document.querySelectorAll('[data-footer-option]').forEach((item) => {
       item.setAttribute('aria-pressed', String(item === boton));
     });
-    document.getElementById('navbar-description').textContent = descripcionesNavbar[opcion];
-    document.getElementById('mobile-nav').hidden = true;
-    document.querySelector('.menu').setAttribute('aria-expanded', 'false');
+    document.getElementById('footer-description').textContent = descripcionesFooter[opcion];
+    document.getElementById('opciones-footer').scrollIntoView({ block: 'start' });
   });
 });
