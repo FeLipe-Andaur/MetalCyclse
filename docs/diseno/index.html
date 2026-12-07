@@ -2,10 +2,17 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetalCyclse · Tu próxima historia</title><link rel="stylesheet" href="diseno.css">
+<title>MetalCyclse · Tu próxima historia</title><link rel="stylesheet" href="diseno.css?revision=3">
 </head>
-<body>
+<body data-navbar="deportiva">
 <div class="preview"><div class="wrap"><span>MetalCyclse 2.0 · Propuesta visual en revisión</span><span>Pasión por las dos ruedas</span></div></div>
+<aside class="design-options" aria-label="Comparar diseños de navbar"><div class="wrap">
+<p>Elige una opción de navbar</p>
+<button type="button" data-navbar-option="deportiva" aria-pressed="true">Deportiva</button>
+<button type="button" data-navbar-option="central" aria-pressed="false">Emblema central</button>
+<button type="button" data-navbar-option="flotante" aria-pressed="false">Flotante</button>
+<p id="navbar-description" role="status">Marca a la izquierda, navegación en una franja inferior y línea roja.</p>
+</div></aside>
 <header class="header"><div class="wrap nav-inner">
 <a class="brand" href="#inicio"><img src="../../Backend/app/static/app/img/Logo.png" alt=""><span>MetalCyclse<small>MOTOCICLETAS</small></span></a>
 <nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#catalogo">Motocicletas</a><a href="#contacto">Contacto</a></nav>
@@ -41,5 +48,5 @@
 <section class="road"><div><p class="eyebrow">EL CAMINO QUE YA CONOCES</p><h2>La misma pasión.<br>Un nuevo horizonte.</h2><p>MetalCyclse. Tu historia continúa.</p><a class="primary" href="#catalogo">Encuentra tu próxima moto</a></div></section>
 </main>
 <footer id="contacto"><div class="wrap footer-content"><div><a class="brand" href="#inicio"><img src="../../Backend/app/static/app/img/Logo.png" alt=""><span>MetalCyclse<small>MOTOCICLETAS</small></span></a><p>Pasión por las motos.<br>Libertad en cada kilómetro.</p></div><div><h2>Explora MetalCyclse</h2><a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo de motocicletas</a></div><div><h2>Conversemos</h2><p>Los datos de contacto de la tienda<br>se incorporarán en la versión final.</p><span class="review-note">Propuesta de diseño para revisión</span></div></div><div class="wrap footer-bottom"><span>© 2026 MetalCyclse</span><span>Imágenes y logotipo del proyecto original</span></div></footer>
-<dialog id="detalle" aria-label="Vista previa del modelo"><button class="cerrar" aria-label="Cerrar ficha" type="button">Cerrar</button><div id="detalle-contenido"></div></dialog><script src="diseno.js"></script>
+<dialog id="detalle" aria-label="Vista previa del modelo"><button class="cerrar" aria-label="Cerrar ficha" type="button">Cerrar</button><div id="detalle-contenido"></div></dialog><script src="diseno.js?revision=3"></script>
 </body></html>

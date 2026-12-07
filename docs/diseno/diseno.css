@@ -3,7 +3,7 @@
 :root {
   color-scheme: dark;
   --red: #e62d36;
-  --paper: #f4f3ef;
+  --paper: #192127;
   --muted: #c6c8cc;
 }
 * { box-sizing: border-box; }
@@ -79,25 +79,25 @@ main { padding-top: 30px; }
 .category-story span { font-size: 10px; letter-spacing: 1.5px; color: #e0e3e6; }
 .category-story h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 30px; margin: 10px 0; font-weight: 600; }
 .category-story p { font-size: 13px; color: #d2d7db; margin: 0; }
-.catalog { margin-top: 36px; padding: 48px 42px; background: var(--paper); color: #20252a; border-radius: 4px; box-shadow: 0 15px 40px #0002; color-scheme: light; }
-.search { display: grid; gap: 7px; font-size: 12px; font-weight: 600; color: #50565c; }
-.search input { width: 245px; background: white; border: 1px solid #b9bfc4; color: #22272b; padding: 11px 15px; border-radius: 3px; }
-.category-list { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #d6d8db; padding-bottom: 22px; }
-.category-list button { background: transparent; border: 1px solid #c7ccd0; color: #434b52; border-radius: 3px; padding: 8px 18px; font-size: 14px; }
-.category-list .active { color: white; background: #202930; border-color: #202930; }
-.resultados { font-size: 13px; color: #62686d; margin: 22px 0 17px; }
+.catalog { margin-top: 36px; padding: 48px 42px; background: #172027f5; color: #f0f2f4; border-radius: 4px; box-shadow: 0 15px 40px #0002; color-scheme: dark; }
+.search { display: grid; gap: 7px; font-size: 12px; font-weight: 600; color: #c4ccd3; }
+.search input { width: 245px; background: #11191f; border: 1px solid #5b6872; color: #f5f6f7; padding: 11px 15px; border-radius: 3px; }
+.category-list { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #46525c; padding-bottom: 22px; }
+.category-list button { background: transparent; border: 1px solid #5c6973; color: #d6dde2; border-radius: 3px; padding: 8px 18px; font-size: 14px; }
+.category-list .active { color: white; background: #b72c36; border-color: #ef6870; }
+.resultados { font-size: 13px; color: #c0c9d0; margin: 22px 0 17px; }
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.product { border: 1px solid #d9dcde; background: white; border-radius: 4px; overflow: hidden; transition: box-shadow .2s; }
+.product { border: 1px solid #48555f; background: #222d35; border-radius: 4px; overflow: hidden; transition: box-shadow .2s; }
 .product:hover { box-shadow: 0 10px 25px #18243115; }
-.product-photo { background: #e9ebec; height: 225px; padding: 18px; display: flex; align-items: center; justify-content: center; }
+.product-photo { background: #2b3740; height: 225px; padding: 18px; display: flex; align-items: center; justify-content: center; }
 .product-photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
 .product:hover img { transform: scale(1.03); }
 .product-body { padding: 22px; }
-.product-meta { display: flex; justify-content: space-between; gap: 10px; color: #646b71; font-size: 10px; letter-spacing: 1px; }
+.product-meta { display: flex; justify-content: space-between; gap: 10px; color: #c2ccd4; font-size: 10px; letter-spacing: 1px; }
 .product h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 32px; margin: 11px 0 20px; font-weight: 600; }
-.product-bottom { border-top: 1px solid #e1e4e6; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.product-bottom p { color: #666d73; font-size: 12px; margin: 0; }
-.product-bottom button { color: #bd2029; font-weight: 600; background: white; border: 1px solid #bd2029; border-radius: 3px; padding: 9px 13px; font-size: 13px; }
+.product-bottom { border-top: 1px solid #4c5963; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.product-bottom p { color: #c3cdd5; font-size: 12px; margin: 0; }
+.product-bottom button { color: #fff; font-weight: 600; background: #ad2933; border: 1px solid #df6068; border-radius: 3px; padding: 9px 13px; font-size: 13px; }
 .road { min-height: 360px; display: flex; align-items: center; padding: 45px; margin: 36px 0 48px; background: linear-gradient(90deg, #121b24ed, #121b2430), url('../../Backend/app/static/app/img/fondo_moto.jpg') center / cover; border: 1px solid #ffffff40; border-radius: 4px; }
 .road h2 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 600; font-size: 48px; margin-bottom: 18px; }
 .road .eyebrow { color: #ffd0ae; }
@@ -193,3 +193,139 @@ dialog p { color: #505a62; }
   .footer-bottom { flex-direction: column; gap: 7px; padding-inline: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.catalog .eyebrow { color: #ff9298; }
+
+/* Selector temporal para comparar las tres direcciones de navegación. */
+.design-options {
+  background: #101418;
+  border-bottom: 1px solid #ffffff26;
+  padding-block: 12px;
+}
+.design-options .wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.design-options p {
+  margin: 0 12px 0 0;
+  font-size: 13px;
+  color: #c9cdd1;
+}
+.design-options button {
+  border: 1px solid #60666c;
+  border-radius: 4px;
+  color: #e7eaec;
+  background: #20262c;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.design-options button[aria-pressed="true"] {
+  border-color: #ed535b;
+  color: #fff;
+  background: #712a32;
+}
+#navbar-description {
+  flex-basis: 100%;
+  color: #bac1c8;
+  font-size: 12px;
+}
+/* Deportiva presenta la marca junto a una franja de navegación independiente. */
+body[data-navbar="deportiva"] .nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding-top: 13px;
+  gap: 8px 24px;
+}
+body[data-navbar="deportiva"] .desktop-nav {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-content: center;
+  border-top: 1px solid #ffffff24;
+}
+body[data-navbar="deportiva"] .desktop-nav a {
+  padding: 13px 20px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+body[data-navbar="deportiva"] .nav-cta { display: inline-flex; }
+body[data-navbar="deportiva"] .brand img { width: 58px; height: 58px; }
+body[data-navbar="deportiva"] .header { border-bottom: 3px solid #df323b; }
+
+/* Emblema central sitúa el logotipo en el eje de la composición. */
+body[data-navbar="central"] .nav-inner {
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 16px;
+}
+body[data-navbar="central"] .brand { font-size: 28px; }
+body[data-navbar="central"] .brand img { width: 65px; height: 65px; }
+body[data-navbar="central"] .desktop-nav { gap: 45px; }
+body[data-navbar="central"] .desktop-nav a { padding: 12px 6px 18px; }
+body[data-navbar="central"] .nav-cta { display: none; }
+body[data-navbar="central"] .header {
+  background: #15191ef5;
+  border-bottom: 1px solid #a8484d;
+}
+
+/* Flotante deja ver la carretera alrededor de una barra contenida. */
+body[data-navbar="flotante"] .header {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-top: 14px;
+}
+body[data-navbar="flotante"] .nav-inner {
+  min-height: 84px;
+  background: #171d23f5;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  padding: 12px 24px;
+  box-shadow: 0 10px 30px #0005;
+  gap: 20px;
+}
+body[data-navbar="flotante"] .brand img { width: 48px; height: 48px; }
+body[data-navbar="flotante"] .brand { font-size: 23px; }
+body[data-navbar="flotante"] .desktop-nav { gap: 8px; }
+body[data-navbar="flotante"] .desktop-nav a {
+  padding: 10px 13px;
+  border-radius: 5px;
+  border-bottom: 0;
+  font-size: 14px;
+}
+body[data-navbar="flotante"] .desktop-nav a:hover { background: #ffffff12; }
+body[data-navbar="flotante"] .nav-cta { display: none; }
+body[data-navbar="flotante"] .mobile-nav {
+  background: #171d23;
+  border-radius: 0 0 10px 10px;
+}
+@media (min-width: 481px) and (max-width: 900px) {
+  .desktop-nav { display: flex; }
+  .menu { display: none; }
+  body[data-navbar="flotante"] .nav-inner { flex-wrap: wrap; justify-content: center; }
+  body[data-navbar="flotante"] .desktop-nav { justify-content: center; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .design-options .wrap { gap: 8px; }
+  .design-options p { flex-basis: 100%; }
+  .design-options button { flex: 1; padding-inline: 8px; font-size: 12px; }
+  body[data-navbar="deportiva"] .nav-inner {
+    display: flex;
+    padding-top: 0;
+  }
+  body[data-navbar="deportiva"] .nav-cta { display: none; }
+  body[data-navbar="central"] .nav-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 0;
+  }
+  body[data-navbar="central"] .brand { font-size: 23px; }
+  body[data-navbar="central"] .brand img { width: 52px; height: 52px; }
+  body[data-navbar="flotante"] .nav-inner { padding: 12px; gap: 10px; }
+  body[data-navbar="flotante"] .brand { font-size: 20px; gap: 6px; }
+  body[data-navbar="flotante"] .brand small { letter-spacing: 2px; }
+  body[data-navbar="flotante"] .brand img { width: 42px; height: 42px; }
+  body[data-navbar="flotante"] .menu { padding-inline: 10px; font-size: 13px; }
+}

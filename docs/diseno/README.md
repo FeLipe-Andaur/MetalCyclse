@@ -1,6 +1,6 @@
 # Propuesta visual de MetalCyclse
 
-Segunda revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
+Tercera revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
 
 El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
@@ -18,4 +18,8 @@ Desde la raíz del repositorio.
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/?revision=2 en el navegador.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=3 en el navegador.
+
+## Opciones de navegación
+
+El selector superior permite comparar Deportiva, Emblema central y Flotante sobre la misma portada. Se verificó el cambio entre las tres opciones a 693 píxeles y el despliegue del menú móvil a 390 píxeles. El catálogo adopta grafito y rojo, con tarjetas oscuras y texto claro. La selección inicial Deportiva sirve como punto de partida para la revisión.
