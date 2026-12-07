@@ -149,25 +149,3 @@ movimientoReducido.addEventListener('change', () => {
   actualizarPausa();
 });
 actualizarPausa();
-
-
-
-const descripcionesTarjetas = {
-  clasica: 'Imagen, categoría y nombre en tarjetas compactas de tres columnas.',
-  visual: 'Dos columnas con fotografías más grandes y el modelo como protagonista.',
-  horizontal: 'Una moto por fila, con imagen a la izquierda y la información a la derecha.',
-};
-// La comparación cambia la composición sin alterar el catálogo ni sus filtros.
-document.querySelectorAll('[data-card-option]').forEach((boton) => {
-  boton.addEventListener('click', () => {
-    const opcion = boton.dataset.cardOption;
-    document.body.dataset.cards = opcion;
-    document.querySelectorAll('[data-card-option]').forEach((item) => {
-      item.setAttribute('aria-pressed', String(item === boton));
-    });
-    document.getElementById('card-description').textContent = descripcionesTarjetas[opcion];
-    requestAnimationFrame(() => {
-      document.getElementById('opciones-tarjetas').scrollIntoView({ block: 'start' });
-    });
-  });
-});

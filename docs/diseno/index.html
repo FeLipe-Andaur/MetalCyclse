@@ -2,11 +2,11 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetalCyclse · Tu próxima historia</title><link rel="stylesheet" href="diseno.css?revision=5">
+<title>MetalCyclse · Tu próxima historia</title><link rel="stylesheet" href="diseno.css?revision=6">
 </head>
-<body data-navbar="flotante" data-cards="clasica">
+<body data-navbar="flotante" data-cards="horizontal">
 <div class="preview"><div class="wrap"><span>MetalCyclse 2.0 · Propuesta visual en revisión</span><span>Pasión por las dos ruedas</span></div></div>
-<div class="approved-nav wrap"><span>Navbar flotante · Footer comercial seleccionados</span><a href="#opciones-tarjetas">Comparar tarjetas del catálogo</a></div>
+<div class="approved-nav wrap"><span>Navbar estática · Tarjetas horizontales · Footer comercial</span><a href="#catalogo">Ver catálogo</a></div>
 <header class="header"><div class="wrap nav-inner">
 <a class="brand" href="#inicio"><img src="../../Backend/app/static/app/img/Logo.png" alt=""><span>MetalCyclse<small>MOTOCICLETAS</small></span></a>
 <nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#catalogo">Motocicletas</a><a href="#contacto">Contacto</a></nav>
@@ -37,15 +37,7 @@
 <a class="category-story" href="#catalogo" data-explore="Adventure"><img src="../../Backend/app/static/app/img/Moto6.jpeg" alt="Motocicletas Adventure" loading="lazy"><div><span>MÁS ALLÁ DEL ASFALTO</span><h3>Adventure</h3><p>Deja que la ruta te sorprenda.</p></div></a>
 </div></section>
 <section id="catalogo" class="catalog"><div class="section-heading"><div><p class="eyebrow">ELIGE TU PRÓXIMA MOTO</p><h2>Encuentra esa conexión.</h2></div><label class="search">Buscar modelo<input id="busqueda" type="search" placeholder="Ej. R15, FZ…"></label></div>
-<aside id="opciones-tarjetas" class="card-options" aria-label="Comparar diseños de tarjetas">
-<div class="card-options-heading"><span>Diseño de las tarjetas</span><span class="review-only">Vista previa para elegir</span></div>
-<div class="card-options-buttons">
-<button type="button" data-card-option="clasica" aria-pressed="true">Ficha clásica</button>
-<button type="button" data-card-option="visual" aria-pressed="false">Imagen protagonista</button>
-<button type="button" data-card-option="horizontal" aria-pressed="false">Horizontal</button>
-</div>
-<p id="card-description" role="status">Imagen, categoría y nombre en tarjetas compactas de tres columnas.</p>
-</aside>
+
 <div class="category-list" aria-label="Categorías de motocicletas"><button data-category="Todas" class="active" aria-pressed="true">Todas</button><button data-category="Deportivas"  aria-pressed="false">Deportivas</button><button data-category="Urbanas"  aria-pressed="false">Urbanas</button><button data-category="Adventure"  aria-pressed="false">Adventure</button><button data-category="Competición"  aria-pressed="false">Competición</button><button data-category="Scooter"  aria-pressed="false">Scooter</button><button data-category="Touring"  aria-pressed="false">Touring</button></div>
 <p id="resultados" class="resultados" role="status"></p><div id="productos" class="products"></div><p id="vacio" hidden>No hay modelos de muestra para esta selección.</p></section>
 <section class="road"><div><p class="eyebrow">EL CAMINO QUE YA CONOCES</p><h2>La misma pasión.<br>Un nuevo horizonte.</h2><p>MetalCyclse. Tu historia continúa.</p><a class="primary" href="#catalogo">Encuentra tu próxima moto</a></div></section>
@@ -63,5 +55,5 @@
 
 
 </div>
-<dialog id="detalle" aria-label="Vista previa del modelo"><button class="cerrar" aria-label="Cerrar ficha" type="button">Cerrar</button><div id="detalle-contenido"></div></dialog><script src="diseno.js?revision=5"></script>
+<dialog id="detalle" aria-label="Vista previa del modelo"><button class="cerrar" aria-label="Cerrar ficha" type="button">Cerrar</button><div id="detalle-contenido"></div></dialog><script src="diseno.js?revision=6"></script>
 </body></html>
