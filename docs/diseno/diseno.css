@@ -358,3 +358,114 @@ body[data-navbar="flotante"] .mobile-nav {
 }
 
 #opciones-footer { scroll-margin-top: 115px; }
+
+/* Comparador temporal de tarjetas, manteniendo los mismos modelos de muestra. */
+#opciones-tarjetas { scroll-margin-top: 125px; }
+.card-options {
+  padding: 22px;
+  margin-bottom: 28px;
+  border: 1px solid #5b6873;
+  border-radius: 5px;
+  background: #10191f;
+}
+.card-options-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.review-only { color: #b4c0c9; font-size: 12px; font-weight: 400; }
+.card-options-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.card-options button {
+  background: #26323b;
+  color: #dce3e8;
+  border: 1px solid #667580;
+  border-radius: 4px;
+  padding: 11px 20px;
+  min-height: 46px;
+  font-size: 14px;
+}
+.card-options button[aria-pressed="true"] {
+  border-color: #f06a73;
+  background: #752b34;
+  color: #fff;
+}
+#card-description { color: #bdc8d0; font-size: 13px; line-height: 1.6; margin: 15px 0 0; }
+.product { position: relative; }
+.product-bottom button:hover { background: #c6313c; }
+
+/* Imagen protagonista amplía la fotografía y destaca el modelo en la cabecera. */
+body[data-cards="visual"] .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+body[data-cards="visual"] .product { border-radius: 8px; border-color: #52616d; }
+body[data-cards="visual"] .product-photo {
+  height: 360px;
+  padding: 70px 30px 25px;
+  background: radial-gradient(ellipse at center, #4d5b64 0%, #26333d 72%);
+}
+body[data-cards="visual"] .product h3 {
+  position: absolute;
+  top: 25px;
+  left: 28px;
+  margin: 0;
+  font-size: 42px;
+  border-left: 3px solid #e2444e;
+  padding-left: 15px;
+}
+body[data-cards="visual"] .product-body { padding: 22px 28px; }
+body[data-cards="visual"] .product-meta { margin-bottom: 20px; font-size: 11px; }
+body[data-cards="visual"] .product-bottom { padding-top: 20px; }
+body[data-cards="visual"] .product-bottom button { padding-inline: 23px; }
+
+/* Horizontal utiliza una fila completa para dar espacio a la información. */
+body[data-cards="horizontal"] .products { grid-template-columns: 1fr; gap: 24px; }
+body[data-cards="horizontal"] .product {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  border-radius: 6px;
+}
+body[data-cards="horizontal"] .product-photo {
+  height: 250px;
+  padding: 22px 35px;
+  border-right: 1px solid #52606a;
+  background: #303f49;
+}
+body[data-cards="horizontal"] .product-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 38px;
+}
+body[data-cards="horizontal"] .product-meta { max-width: 350px; }
+body[data-cards="horizontal"] .product h3 { font-size: 42px; margin: 18px 0 28px; }
+body[data-cards="horizontal"] .product-bottom { margin-top: auto; }
+body[data-cards="horizontal"] .product-bottom p { font-size: 14px; }
+body[data-cards="horizontal"] .product-bottom button { padding-inline: 25px; }
+@media (max-width: 900px) {
+  body[data-cards="visual"] .product-photo { height: 290px; padding: 65px 20px 15px; }
+  body[data-cards="visual"] .product h3 { font-size: 35px; left: 20px; }
+  body[data-cards="visual"] .product-body { padding: 20px; }
+  body[data-cards="visual"] .product-bottom { align-items: flex-start; flex-direction: column; gap: 15px; }
+  body[data-cards="horizontal"] .product-body { padding: 25px; }
+  body[data-cards="horizontal"] .product-photo { padding: 15px; }
+}
+@media (max-width: 600px) {
+  body[data-cards="visual"] .products { grid-template-columns: 1fr; }
+  body[data-cards="visual"] .product-bottom { flex-direction: row; align-items: center; }
+  body[data-cards="visual"] .product-photo { height: 315px; }
+  body[data-cards="horizontal"] .product { grid-template-columns: minmax(0, 39%) minmax(0, 61%); }
+  body[data-cards="horizontal"] .product-photo { height: 210px; padding: 8px; }
+  body[data-cards="horizontal"] .product-body { padding: 18px; }
+  body[data-cards="horizontal"] .product-meta { flex-direction: column; gap: 3px; font-size: 9px; }
+  body[data-cards="horizontal"] .product h3 { font-size: 30px; margin: 10px 0 16px; }
+  body[data-cards="horizontal"] .product-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 12px; }
+  body[data-cards="horizontal"] .product-bottom p { font-size: 12px; }
+  body[data-cards="horizontal"] .product-bottom button { padding-inline: 15px; }
+  .card-options { padding: 18px; }
+  .card-options-buttons { flex-direction: column; }
+  .card-options button { text-align: left; }
+}
+
+.catalog { overflow-anchor: none; }

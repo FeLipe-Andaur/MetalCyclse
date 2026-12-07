@@ -151,22 +151,23 @@ movimientoReducido.addEventListener('change', () => {
 actualizarPausa();
 
 
-const descripcionesFooter = {
-  comercial: 'Marca, categorías y contacto organizados en columnas.',
-  protagonista: 'Logotipo con mayor presencia, mensaje de marca y navegación editorial.',
-  compacto: 'Cierre breve con marca, enlaces y una llamada a explorar el catálogo.',
+
+const descripcionesTarjetas = {
+  clasica: 'Imagen, categoría y nombre en tarjetas compactas de tres columnas.',
+  visual: 'Dos columnas con fotografías más grandes y el modelo como protagonista.',
+  horizontal: 'Una moto por fila, con imagen a la izquierda y la información a la derecha.',
 };
-// La alternativa elegida se muestra como un único pie de página accesible.
-document.querySelectorAll('[data-footer-option]').forEach((boton) => {
+// La comparación cambia la composición sin alterar el catálogo ni sus filtros.
+document.querySelectorAll('[data-card-option]').forEach((boton) => {
   boton.addEventListener('click', () => {
-    const opcion = boton.dataset.footerOption;
-    document.querySelectorAll('[data-footer]').forEach((footer) => {
-      footer.hidden = footer.dataset.footer !== opcion;
-    });
-    document.querySelectorAll('[data-footer-option]').forEach((item) => {
+    const opcion = boton.dataset.cardOption;
+    document.body.dataset.cards = opcion;
+    document.querySelectorAll('[data-card-option]').forEach((item) => {
       item.setAttribute('aria-pressed', String(item === boton));
     });
-    document.getElementById('footer-description').textContent = descripcionesFooter[opcion];
-    document.getElementById('opciones-footer').scrollIntoView({ block: 'start' });
+    document.getElementById('card-description').textContent = descripcionesTarjetas[opcion];
+    requestAnimationFrame(() => {
+      document.getElementById('opciones-tarjetas').scrollIntoView({ block: 'start' });
+    });
   });
 });

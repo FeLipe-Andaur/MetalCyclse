@@ -1,6 +1,6 @@
 # Propuesta visual de MetalCyclse
 
-Cuarta revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
+Quinta revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
 
 El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
@@ -18,11 +18,11 @@ Desde la raíz del repositorio.
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/?revision=4#opciones-footer en el navegador.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=5#opciones-tarjetas en el navegador.
 
 ## Decisiones de diseño
 
-La navbar flotante fue elegida por el usuario. La cuarta revisión incorpora footers Comercial, Marca protagonista y Compacto con selector junto al pie de página. Se comprobaron los tres cambios de selección y se revisaron las alternativas de marca y compacto a 390 píxeles, sin desbordamiento horizontal. Los datos de contacto siguen pendientes de confirmación.
+El usuario eligió la navbar flotante y el footer comercial. La quinta revisión permite comparar tarjetas Ficha clásica, Imagen protagonista y Horizontal desde un selector en el catálogo. Las tres comparten el contenido ilustrativo y conservan los filtros y la apertura de ficha. Se verificó el cambio entre las tres opciones en escritorio y se revisaron las alternativas visual y horizontal a 390 píxeles, sin desbordamiento horizontal. La ficha clásica es la opción inicial de comparación. Los precios y datos de contacto siguen pendientes de confirmación.
 
 ## Tecnología de la propuesta
 
