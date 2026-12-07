@@ -65,7 +65,17 @@ main { padding-top: 30px; }
 .intro-strip p { margin: 0; font-size: 18px; color: #b8bec3; }
 .intro-strip strong { font-weight: 500; color: white; }
 .intro-strip a { border-bottom: 1px solid #ffffff70; font-size: 14px; padding-block: 8px; }
-.categories { margin-top: 36px; padding: 48px 42px; background: #171e24ec; border: 1px solid #ffffff26; }
+/* El desenfoque se aplica al fondo del panel y conserva nítidas las fotografías. */
+.categories {
+  margin-top: 36px;
+  padding: 48px 42px;
+  background: linear-gradient(120deg, #ffffff08, #ffffff00 65%), #15212b99;
+  border: 1px solid #ffffff38;
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(12px) saturate(110%);
+  backdrop-filter: blur(12px) saturate(110%);
+  box-shadow: inset 0 1px 0 #ffffff20, 0 12px 32px #00000020;
+}
 .categories .eyebrow { color: #ff858a; }
 .section-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 30px; }
 .section-heading h2 { font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 43px; font-weight: 600; margin: 0; }
@@ -483,4 +493,5 @@ body[data-cards="horizontal"] .product-bottom button { padding-inline: 25px; }
 /* En navegadores sin desenfoque se conserva un fondo oscuro legible. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .product { background: #202d37ed; }
+  .categories { background: #1a2731f2; }
 }
