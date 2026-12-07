@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetalCyclse · Propuesta de diseño</title>
+  <link rel="stylesheet" href="diseno.css">
+</head>
+<body>
+  <div class="preview">Propuesta visual · MetalCyclse 2.0 <span>Catálogo de muestra para revisión</span></div>
+  <header class="header wrap">
+    <a class="brand" href="#inicio"><img src="../../Backend/app/static/app/img/Logo.png" alt=""><span>MetalCyclse<small>MOTOCICLETAS</small></span></a>
+    <nav aria-label="Navegación principal"><a href="#catalogo">Motocicletas</a><a href="#categorias">Encuentra tu estilo</a></nav>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav">Menú</button>
+    <a class="outline header-cta" href="#catalogo">Explorar catálogo</a>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav wrap" hidden aria-label="Navegación móvil"><a href="#catalogo">Motocicletas</a><a href="#categorias">Encuentra tu estilo</a></nav>
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-copy"><p class="eyebrow">EL CAMINO ES TUYO</p><h1>Hecha para<br>sentir<span>más.</span></h1><p class="intro">La ciudad, las curvas o la próxima aventura.<br>Encuentra la moto que se mueve contigo.</p><a class="primary" href="#catalogo">Encuentra tu próxima moto</a></div>
+      <div class="hero-image"><span class="hero-letter" aria-hidden="true">R15</span><img src="../../Backend/app/static/app/img/R15v4%20Red.png" alt="Yamaha R15 roja vista de perfil"></div>
+      <div class="hero-caption"><span>YAMAHA</span><strong>R15 V4</strong><a href="#catalogo">Explorar deportivas</a></div>
+    </section>
+    <section id="categorias" class="categories wrap"><div class="section-heading"><div><p class="eyebrow">TU FORMA DE RODAR</p><h2>Un estilo para cada camino.</h2></div><p>Elige dónde empieza tu próxima historia.</p></div><div class="category-list" aria-label="Categorías de motocicletas"><button data-category="Todas" class="active" aria-pressed="true">Todas</button><button data-category="Deportivas" aria-pressed="false">Deportivas</button><button data-category="Urbanas" aria-pressed="false">Urbanas</button><button data-category="Adventure" aria-pressed="false">Adventure</button><button data-category="Competición" aria-pressed="false">Competición</button><button data-category="Scooter" aria-pressed="false">Scooter</button><button data-category="Touring" aria-pressed="false">Touring</button></div></section>
+    <section id="catalogo" class="catalog wrap"><div class="section-heading"><div><p class="eyebrow">ENCUENTRA LA TUYA</p><h2>Tu próxima motocicleta.</h2></div><label class="search">Buscar modelo<input id="busqueda" type="search" placeholder="Ej. R15, FZ…"></label></div><p id="resultados" class="resultados" role="status"></p><div id="productos" class="products"></div><p id="vacio" hidden>No hay modelos de muestra para esta selección.</p></section>
+    <section class="road wrap"><div><p class="eyebrow">MÁS ALLÁ DE LA RUTINA</p><h2>Hay caminos<br>que cambian todo.</h2><a class="primary" href="#categorias">Descubre tu estilo</a></div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#inicio">MetalCyclse</a><p>La pasión empieza cuando enciendes el motor.</p><span>Propuesta de diseño · Diciembre 2026</span></footer>
+  <dialog id="detalle"><button class="cerrar" aria-label="Cerrar ficha" type="button">Cerrar</button><div id="detalle-contenido"></div></dialog>
+  <script src="diseno.js"></script>
+</body>
+</html>
