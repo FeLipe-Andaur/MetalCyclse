@@ -1,2 +1,7 @@
-Django==4.1.2
-pillow
+Django==5.2.20
+Pillow==12.3.0
+django-crispy-forms==2.7
+crispy-bootstrap5==2026.9
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata==2026.6
