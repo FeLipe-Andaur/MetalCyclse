@@ -495,3 +495,135 @@ body[data-cards="horizontal"] .product-bottom button { padding-inline: 25px; }
   .product { background: #202d37ed; }
   .categories { background: #1a2731f2; }
 }
+
+/* Cabecera estática con jerarquía de marca, navegación y acción principal. */
+.header.navbar-refined {
+  position: relative;
+  padding-top: 22px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.navbar-refined .nav-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 34px;
+  min-height: 102px;
+  padding: 18px 28px;
+  background: #111b24f5;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 12px 30px #00000030;
+}
+.navbar-refined .brand {
+  gap: 15px;
+  padding-right: 30px;
+  border-right: 1px solid #ffffff24;
+  font-size: 27px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.navbar-refined .brand img { width: 62px; height: 62px; }
+.navbar-refined .brand small {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  color: #c0c9d1;
+  margin-top: 8px;
+}
+.navbar-refined .desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.navbar-refined .desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 0;
+  color: #c9d2da;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.navbar-refined .desktop-nav a:hover { color: #fff; border-bottom-color: #ffffff60; }
+.navbar-refined .desktop-nav a[aria-current="location"] {
+  color: #fff;
+  border-bottom-color: #f0444e;
+}
+.navbar-refined .nav-cta {
+  display: inline-flex;
+  min-height: 46px;
+  padding: 12px 21px;
+  border-radius: 3px;
+  background: #c72c36;
+  border: 1px solid #ed565e;
+  font-size: 13px;
+}
+.navbar-refined .nav-cta:hover { background: #e03842; }
+.navbar-refined .menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff08;
+  border: 1px solid #65717b;
+  border-radius: 4px;
+  padding: 11px 15px;
+  color: #f5f7f8;
+  font-size: 13px;
+}
+.menu-lines { width: 17px; display: grid; gap: 4px; }
+.menu-lines::before, .menu-lines::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: currentColor;
+}
+.navbar-refined .mobile-nav {
+  width: min(1320px, 92%);
+  background: #111b24fa;
+  border: 1px solid #ffffff24;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  padding: 8px 24px 18px;
+}
+.navbar-refined .mobile-nav a {
+  padding: 15px 10px;
+  border-bottom: 1px solid #ffffff16;
+  color: #d4dde4;
+  font-size: 15px;
+}
+.navbar-refined .mobile-nav a[aria-current="location"] { color: #ff9aa0; }
+@media (max-width: 1150px) {
+  .navbar-refined .nav-inner { gap: 22px; padding: 16px 22px; }
+  .navbar-refined .brand { font-size: 24px; padding-right: 22px; gap: 11px; }
+  .navbar-refined .brand img { width: 54px; height: 54px; }
+  .navbar-refined .desktop-nav { gap: 20px; }
+  .navbar-refined .nav-cta { padding-inline: 15px; }
+}
+@media (max-width: 1000px) {
+  .navbar-refined .nav-inner { grid-template-columns: auto 1fr; }
+  .navbar-refined .brand { border-right: 0; padding-right: 0; }
+  .navbar-refined .desktop-nav { justify-content: flex-end; gap: 25px; }
+  .navbar-refined .nav-cta { display: none; }
+}
+@media (max-width: 650px) {
+  .header.navbar-refined { padding-top: 14px; }
+  .navbar-refined .nav-inner { display: flex; justify-content: space-between; min-height: 86px; padding: 14px 17px; gap: 15px; }
+  .navbar-refined .desktop-nav { display: none; }
+  .navbar-refined .menu { display: inline-flex; }
+  .navbar-refined .brand { font-size: 23px; gap: 10px; }
+  .navbar-refined .brand img { width: 49px; height: 49px; }
+  .navbar-refined .brand small { letter-spacing: 2.8px; font-size: 8px; margin-top: 6px; }
+  .navbar-refined .mobile-nav { width: 94%; }
+}
+@media (max-width: 360px) {
+  .navbar-refined .nav-inner { padding: 12px; gap: 10px; }
+  .navbar-refined .brand { font-size: 20px; gap: 7px; }
+  .navbar-refined .brand img { width: 40px; height: 40px; }
+  .navbar-refined .brand small { letter-spacing: 2px; }
+  .navbar-refined .menu { padding-inline: 10px; font-size: 12px; }
+}

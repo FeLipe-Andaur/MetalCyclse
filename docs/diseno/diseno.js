@@ -149,3 +149,17 @@ movimientoReducido.addEventListener('change', () => {
   actualizarPausa();
 });
 actualizarPausa();
+
+// La sección activa se refleja tanto en escritorio como en el menú móvil.
+function actualizarNavegacion() {
+  const destino = window.location.hash || '#inicio';
+  document.querySelectorAll('.desktop-nav a, #mobile-nav a').forEach((enlace) => {
+    if (enlace.getAttribute('href') === destino) {
+      enlace.setAttribute('aria-current', 'location');
+    } else {
+      enlace.removeAttribute('aria-current');
+    }
+  });
+}
+window.addEventListener('hashchange', actualizarNavegacion);
+actualizarNavegacion();

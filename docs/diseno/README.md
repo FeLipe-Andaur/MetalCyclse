@@ -1,6 +1,6 @@
 # Propuesta visual de MetalCyclse
 
-Octava revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar estática, carrusel fotográfico de tres escenas y categorías con fotografías.
+Novena revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar estática, carrusel fotográfico de tres escenas y categorías con fotografías.
 
 El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
@@ -18,7 +18,7 @@ Desde la raíz del repositorio.
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/?revision=8#categorias en el navegador.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=9 en el navegador.
 
 ## Decisiones de diseño
 
@@ -33,3 +33,7 @@ La vista previa utiliza HTML, CSS y JavaScript para revisar el diseño. El front
 Las tarjetas horizontales utilizan transparencia grafito, desenfoque del fondo, un reflejo suave y bordes translúcidos. El catálogo permite percibir el fondo original. Los navegadores sin backdrop-filter usan una superficie oscura de respaldo.
 
 El panel de categorías utiliza un glass sutil de 12 píxeles de desenfoque, transparencia grafito y borde translúcido. Las fotografías conservan su nitidez. Incluye fondo oscuro de respaldo para navegadores sin soporte de desenfoque.
+
+## Navbar refinada
+
+La cabecera mantiene su posición estática, destaca el logotipo original, centra la navegación e incorpora una acción de catálogo en escritorio amplio. La sección activa se indica mediante aria-current y subrayado rojo. En móvil utiliza un botón con texto e icono de menú. Se retiró la franja temporal de decisiones del diseño para limpiar la composición.
