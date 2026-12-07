@@ -18,6 +18,7 @@
 </head>
 
 <body class="body-color">
+{% for message in messages %}<div class="alert alert-info container" role="status">{{ message }}</div>{% endfor %}
     <!--Navbar-->
     <nav class="navbar navbar-expand-md navbar-dark bg-dark">
         <div class="container-fluid">
@@ -40,12 +41,12 @@
                                     src="{% static 'app/img/CarritoCompra.png' %}" alt=""
                                     width="42">CARRITO</a></button>
                     </li>
-                    {% if "usuario" in request.session %}
+                    {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <span class="nav-link text-white">{{user}}</span>
+                        <span class="nav-link text-white">{{ user.cliente.nombre|default:user.get_username }}</span>
                     </li>
                     <li class="nav-item">
-                        <form method="POST">
+                        <form method="POST" action="{% url 'app:logout' %}">
                             {% csrf_token %}
                             <button class="btn btn-dark bg-dark nav-link" type="submit" name="action_logout">
                                 <i class="bi bi-box-arrow-right"></i>
@@ -79,7 +80,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal" id="btnVaciar">Vaciar
                         carrito</button>
-                    {% if "usuario" in request.session %}
+                    {% if user.is_authenticated %}
                     <button type="button" class="btn btn-outline-primary r" id="btnPagar">Pagar</button>
                     {% endif %}
                     <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Cerrar</button>
@@ -272,7 +273,7 @@
                 <div class="modal-body">
                     <div class="cover-box">
                         <div class="form-box login">
-                            <form action="#" method="POST">
+                            <form action="{% url 'app:login' %}" method="POST">
                                 {% csrf_token %}
                                 <div class="input-box">
                                     <span class="icon"><i class="bi bi-envelope-fill"></i></span>
@@ -289,7 +290,7 @@
                                 <label style="color: black;"><input type="checkbox">remember me</label>
                                 <button type="submit" class="btn" id="loginUser">Login</button>
                                 <div class="login-register">
-                                    <p>Don't have an account? <a href="registro" class="register-link"
+                                    <p>Don't have an account? <a href="{% url 'app:registro_cliente' %}" class="register-link"
                                             target="_blank">Register</a></p>
                                 </div>
                             </form>

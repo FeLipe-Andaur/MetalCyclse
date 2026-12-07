@@ -16,12 +16,14 @@ Utiliza Python 3.12 en un entorno virtual nuevo. Los comandos de PowerShell inst
 ```powershell
 py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r Backend\requirements.txt
+$env:DJANGO_DEBUG='1'
+$env:DJANGO_SECRET_KEY = & .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(64))"
 & .\.venv\Scripts\python.exe Backend\manage.py check
 & .\.venv\Scripts\python.exe Backend\manage.py makemigrations --check --dry-run
 & .\.venv\Scripts\python.exe Backend\manage.py test
 ```
 
-La configuración original usa una clave de Django versionada, modo de depuración y un registro que guarda contraseñas en claro. Ejecuta esta línea base en un entorno local de evaluación con datos ficticios. La configuración de producción forma parte de la modernización.
+La configuración actual exige variables de entorno. Consulta la [guía de seguridad del backend](docs/seguridad-backend.md) para arrancar el proyecto, ejecutar las pruebas y preparar la migración de clientes.
 
 ## Colaboración y versiones
 
