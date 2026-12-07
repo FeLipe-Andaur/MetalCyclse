@@ -62,3 +62,90 @@ document.querySelector('.menu').addEventListener('click', (evento) => {
   evento.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
 });
 mostrar();
+
+function seleccionarCategoria(nombre) {
+  categoria = nombre;
+  busqueda.value = '';
+  document.querySelectorAll('[data-category]').forEach((boton) => {
+    const seleccionado = boton.dataset.category === nombre;
+    boton.classList.toggle('active', seleccionado);
+    boton.setAttribute('aria-pressed', String(seleccionado));
+  });
+  mostrar();
+}
+document.querySelectorAll('[data-explore]').forEach((enlace) => {
+  enlace.addEventListener('click', () => seleccionarCategoria(enlace.dataset.explore));
+});
+document.querySelectorAll('#mobile-nav a').forEach((enlace) => {
+  enlace.addEventListener('click', () => {
+    document.getElementById('mobile-nav').hidden = true;
+    document.querySelector('.menu').setAttribute('aria-expanded', 'false');
+  });
+});
+
+// La reproducción se detiene durante la interacción y respeta movimiento reducido.
+const carrusel = document.querySelector('.carousel');
+const diapositivas = [...document.querySelectorAll('[data-slide]')];
+const selectores = [...document.querySelectorAll('[data-go]')];
+const pausa = document.getElementById('pausa');
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+let indice = 0;
+let pausado = movimientoReducido.matches;
+let temporizador;
+let punteroDentro = false;
+let focoDentro = false;
+
+function programarCarrusel() {
+  clearTimeout(temporizador);
+  if (!pausado && !punteroDentro && !focoDentro && !document.hidden) {
+    temporizador = setTimeout(() => cambiarDiapositiva(indice + 1), 6500);
+  }
+}
+function cambiarDiapositiva(siguiente) {
+  indice = (siguiente + diapositivas.length) % diapositivas.length;
+  diapositivas.forEach((diapositiva, posicion) => {
+    diapositiva.hidden = posicion !== indice;
+  });
+  selectores.forEach((boton, posicion) => {
+    boton.classList.toggle('selected', posicion === indice);
+    boton.setAttribute('aria-pressed', String(posicion === indice));
+  });
+  document.getElementById('slide-count').textContent = String(indice + 1).padStart(2, '0') + ' / 03';
+  programarCarrusel();
+}
+function actualizarPausa() {
+  pausa.textContent = pausado ? 'Reproducir' : 'Pausar';
+  pausa.setAttribute('aria-pressed', String(pausado));
+  programarCarrusel();
+}
+document.getElementById('anterior').addEventListener('click', () => cambiarDiapositiva(indice - 1));
+document.getElementById('siguiente').addEventListener('click', () => cambiarDiapositiva(indice + 1));
+selectores.forEach((boton) => {
+  boton.addEventListener('click', () => cambiarDiapositiva(Number(boton.dataset.go)));
+});
+pausa.addEventListener('click', () => {
+  pausado = !pausado;
+  actualizarPausa();
+});
+carrusel.addEventListener('pointerenter', () => {
+  punteroDentro = true;
+  programarCarrusel();
+});
+carrusel.addEventListener('pointerleave', () => {
+  punteroDentro = false;
+  programarCarrusel();
+});
+carrusel.addEventListener('focusin', () => {
+  focoDentro = true;
+  programarCarrusel();
+});
+carrusel.addEventListener('focusout', (evento) => {
+  focoDentro = carrusel.contains(evento.relatedTarget);
+  programarCarrusel();
+});
+document.addEventListener('visibilitychange', programarCarrusel);
+movimientoReducido.addEventListener('change', () => {
+  pausado = movimientoReducido.matches;
+  actualizarPausa();
+});
+actualizarPausa();

@@ -1,13 +1,21 @@
 # Propuesta visual de MetalCyclse
 
-Portada y catálogo de muestra para aprobación del diseño. Usa el logotipo y las imágenes originales mediante rutas relativas. Los modelos son contenido ilustrativo y los precios están pendientes de confirmar.
+Segunda revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar fija al desplazarse, carrusel fotográfico de tres escenas y categorías con fotografías.
 
-Revisión realizada en navegador a 1440 y 390 píxeles, con búsqueda, filtro por categoría y apertura de la ficha. Se corrigió el desbordamiento horizontal del titular en móvil. La implementación final en Next.js y la conexión con Django corresponden a las fases siguientes.
+El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
-Desde la raíz del repositorio se puede abrir la vista previa con el servidor estático de Python.
+El catálogo de muestra conserva búsqueda, filtros y apertura de ficha. Su contenido es ilustrativo. Los precios, disponibilidad y datos de contacto siguen pendientes de integración. La implementación final en Next.js corresponde a las fases siguientes.
+
+## Comprobación
+
+Se revisó en navegador a 1440, 390 y 320 píxeles. Se comprobó el menú móvil, la selección de diapositivas y el control de pausa. El ancho del documento coincidió con el viewport disponible en los tamaños comprobados.
+
+## Vista previa local
+
+Desde la raíz del repositorio.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/ en el navegador local.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=2 en el navegador.
