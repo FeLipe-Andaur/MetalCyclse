@@ -4,8 +4,9 @@ MetalCyclse es un proyecto de comercio electrónico de motocicletas para Chile. 
 
 ## Estado de MetalCyclse 2.0
 
-La rama `Fas` contiene la auditoría técnica y la preparación de la modernización. La tienda original sigue siendo la referencia para validar las categorías, las imágenes, el logotipo y las reglas que deban conservarse.
+La rama `Fas` incorpora la auditoría, la base de seguridad y el catálogo conectado con React, Next.js y Django REST Framework. La tienda original sigue siendo la referencia para validar las categorías, las imágenes, el logotipo y las reglas que deban conservarse.
 
+- [Catálogo React conectado y arranque local](docs/catalogo-react.md)
 - [Diagnóstico técnico y línea base](docs/auditoria-tecnica.md)
 - [Arquitectura objetivo y plan por fases](docs/plan-modernizacion.md)
 
