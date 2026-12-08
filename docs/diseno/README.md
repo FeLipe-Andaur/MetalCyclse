@@ -1,6 +1,6 @@
 # Propuesta visual de MetalCyclse
 
-Décima revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar estática, carrusel fotográfico de tres escenas y categorías con fotografías.
+Undécima revisión del diseño. Recupera el fondo original de carretera al atardecer y presenta una navbar estática, carrusel fotográfico de tres escenas y categorías con fotografías.
 
 El carrusel incluye reproducción automática, pausa, anterior, siguiente y selección directa. Detiene el temporizador durante el foco, al pasar el puntero o al ocultarse la pestaña. Respeta la preferencia de movimiento reducido.
 
@@ -18,7 +18,7 @@ Desde la raíz del repositorio.
 & .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abrir http://127.0.0.1:8765/docs/diseno/?revision=10 en el navegador.
+Abrir http://127.0.0.1:8765/docs/diseno/?revision=11 en el navegador.
 
 ## Decisiones de diseño
 
@@ -50,3 +50,9 @@ npm.cmd run build --prefix docs/diseno/tailwind
 ```
 
 [Instalación oficial de Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli)
+
+## Opciones adicionales
+
+La undécima revisión añade Editorial, Acceso por categorías e Isla al comparador. La primera ocupa el ancho completo, la segunda conecta directamente con los filtros de las seis categorías y la tercera utiliza una barra contenida de cristal oscuro. Todas permanecen estáticas durante el desplazamiento. Se verificó el acceso a Urbanas desde la navbar y el menú móvil de Isla a 390 píxeles, sin desbordamiento horizontal.
+
+Estas alternativas están implementadas en HTML con Tailwind y JavaScript. La conversión a componentes React dentro de Next.js forma parte de la integración del diseño aprobado.

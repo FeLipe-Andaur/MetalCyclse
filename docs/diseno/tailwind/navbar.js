@@ -1,5 +1,8 @@
 const contenedorNavbar = document.getElementById('tailwind-navbar');
 const descripciones = {
+  editorial: 'Barra de ancho completo, tipografía sobria y enlaces espaciados.',
+  categorias: 'Accesos directos a las seis categorías para explorar el catálogo.',
+  isla: 'Composición compacta de bordes redondeados y cristal oscuro.',
   comercial: 'Una línea con marca, navegación y acceso al catálogo.',
   deportiva: 'Marca y acción en la cabecera, con una franja de navegación deportiva.',
   central: 'Marca centrada y navegación simétrica en una segunda fila.',
@@ -27,6 +30,14 @@ function prepararMenu() {
     enlace.addEventListener('click', () => {
       menu.hidden = true;
       boton.setAttribute('aria-expanded', 'false');
+    });
+  });
+  contenedorNavbar.querySelectorAll('[data-nav-category]').forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      const filtro = [...document.querySelectorAll('[data-category]')].find(
+        (boton) => boton.dataset.category === enlace.dataset.navCategory
+      );
+      filtro?.click();
     });
   });
   marcarSeccionActiva();
