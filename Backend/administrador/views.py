@@ -1,3 +1,4 @@
+from django.views.decorators.http import require_POST
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib import messages
@@ -59,6 +60,8 @@ def modificar_producto(request, id):
 
 @login_required
 @permission_required("administrador.delete_producto", raise_exception=True)
+# La eliminación requiere POST para que el middleware compruebe el token CSRF.
+@require_POST
 def eliminar_producto(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id)
     producto.delete()

@@ -1,0 +1,6 @@
+{
+  "name": "metalcyclse-navbar-preview",
+  "private": true,
+  "scripts": { "build": "tailwindcss -i ./entrada.css -o ./navbar.css --minify" },
+  "devDependencies": { "tailwindcss": "^4.3.0", "@tailwindcss/cli": "^4.3.0" }
+}

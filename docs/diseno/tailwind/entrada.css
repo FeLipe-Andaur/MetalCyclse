@@ -1,0 +1,12 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+@source "../index.html";
+
+/* Base de bordes limitada a la vista previa de navegación. */
+@layer base {
+  #tailwind-navbar *, .tailwind-options, .tailwind-options * {
+    border-width: 0;
+    border-style: solid;
+  }
+}
