@@ -12,7 +12,7 @@ body {
   margin: 0;
   color: #fff;
   font: 16px/1.5 Barlow, Arial, sans-serif;
-  /* Conservamos la carretera original y oscurecemos el fondo para leer el contenido. */
+  /* El fondo de carretera se oscurece para facilitar la lectura del contenido. */
   background: linear-gradient(#10151a90, #10151a90), url('../../Backend/app/static/app/img/fondo_moto.jpg') center / cover fixed;
 }
 button, input { font: inherit; }

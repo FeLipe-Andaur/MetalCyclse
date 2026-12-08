@@ -25,9 +25,9 @@ npm.cmd run start --prefix frontend
 
 Abrir http://127.0.0.1:3000. Para desarrollo usa npm.cmd run dev --prefix frontend. El compilador usa Webpack porque Turbopack no pudo conectar sus procesos de PostCSS mediante loopback en este entorno Windows.
 
-BACKEND_URL se configura en frontend/.env.local. Las peticiones del servidor Next.js consultan Django y las rutas /api/v1/, /media/ y /assets/ se reenvían bajo el mismo origen del navegador. Los archivos gráficos permanecen en sus carpetas originales de Django.
+BACKEND_URL se configura en frontend/.env.local. Las peticiones del servidor Next.js consultan Django y las rutas /api/v1/, /media/ y /assets/ se reenvían bajo el mismo origen del navegador. Los recursos gráficos se sirven desde los directorios estáticos y de medios de Django.
 
-## Importación histórica del catálogo
+## Carga del catálogo desde SQLite
 
 El comando importa exclusivamente las tablas de TipoMoto, ModeloMoto y Producto. Abre el origen SQLite en modo de solo lectura, valida conflictos y ejecuta la escritura en una transacción. Repetir una importación idéntica conserva los registros. Un conflicto en destino interrumpe la operación.
 
@@ -36,7 +36,7 @@ El comando importa exclusivamente las tablas de TipoMoto, ModeloMoto y Producto.
 & .\.venv\Scripts\python.exe Backend/manage.py importar_catalogo --origen Backend/db.sqlite3 --aplicar
 ```
 
-En el ensayo local se importaron 6 categorías, 18 modelos y 18 productos a Backend/local.sqlite3. Los precios, existencias y especificaciones proceden de la base histórica del proyecto. Requieren confirmación comercial y revisión de textos truncados. La copia local queda excluida de Git.
+En el ensayo local se importaron 6 categorías, 18 modelos y 18 productos a Backend/local.sqlite3. Los precios, existencias y especificaciones proceden de la base de origen. Requieren confirmación comercial y revisión de textos truncados. La copia local queda excluida de Git.
 
 ## API
 
@@ -56,6 +56,6 @@ Se ejecutaron 22 pruebas del backend para cuentas, permisos, catálogo e importa
 
 En navegador se verificaron la búsqueda de R15, su ficha con precio y especificaciones y la carga de imágenes. La ficha se revisó a 390 píxeles sin desbordamiento horizontal.
 
-El login y registro de Django siguen disponibles en la aplicación heredada. La integración de cuentas en React, recuperación de contraseña, carrito persistente, checkout, reservas, pagos y PostgreSQL siguen pendientes. La versión actual usa SQLite local y servidores de desarrollo para la revisión.
+El login y registro están disponibles en la interfaz de Django. La integración de cuentas en React, recuperación de contraseña, carrito persistente, checkout, reservas, pagos y PostgreSQL siguen pendientes. La versión actual usa SQLite local y servidores de desarrollo para la revisión.
 
 Las imágenes se sirven sin optimización de Next.js durante la integración local. La optimización, la galería múltiple, los filtros por marca y cilindrada, el comparador y los controles de seguridad de producción corresponden a las fases siguientes.
