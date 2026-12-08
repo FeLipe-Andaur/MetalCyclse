@@ -70,6 +70,4 @@ npm.cmd run build --prefix frontend
 - [Auditoría técnica](docs/auditoria-tecnica.md)
 - [Sistema visual](docs/diseno/README.md)
 
-## Colaboración
 
-El desarrollo se integra en la rama `Fas`, con commits en español. Los comentarios de código explican reglas de negocio, decisiones de seguridad y operaciones que requieren contexto. Cada versión documenta su alcance, verificaciones y requisitos pendientes antes de producción.
