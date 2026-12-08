@@ -56,11 +56,6 @@ document.querySelectorAll('[data-category]').forEach((boton) => {
 });
 busqueda.addEventListener('input', mostrar);
 document.querySelector('.cerrar').addEventListener('click', () => detalle.close());
-document.querySelector('.menu').addEventListener('click', (evento) => {
-  const menu = document.getElementById('mobile-nav');
-  menu.hidden = !menu.hidden;
-  evento.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
-});
 mostrar();
 
 function seleccionarCategoria(nombre) {
@@ -75,12 +70,6 @@ function seleccionarCategoria(nombre) {
 }
 document.querySelectorAll('[data-explore]').forEach((enlace) => {
   enlace.addEventListener('click', () => seleccionarCategoria(enlace.dataset.explore));
-});
-document.querySelectorAll('#mobile-nav a').forEach((enlace) => {
-  enlace.addEventListener('click', () => {
-    document.getElementById('mobile-nav').hidden = true;
-    document.querySelector('.menu').setAttribute('aria-expanded', 'false');
-  });
 });
 
 // La reproducción se detiene durante la interacción y respeta movimiento reducido.
@@ -149,17 +138,3 @@ movimientoReducido.addEventListener('change', () => {
   actualizarPausa();
 });
 actualizarPausa();
-
-// La sección activa se refleja tanto en escritorio como en el menú móvil.
-function actualizarNavegacion() {
-  const destino = window.location.hash || '#inicio';
-  document.querySelectorAll('.desktop-nav a, #mobile-nav a').forEach((enlace) => {
-    if (enlace.getAttribute('href') === destino) {
-      enlace.setAttribute('aria-current', 'location');
-    } else {
-      enlace.removeAttribute('aria-current');
-    }
-  });
-}
-window.addEventListener('hashchange', actualizarNavegacion);
-actualizarNavegacion();
