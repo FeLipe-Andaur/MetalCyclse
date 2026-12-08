@@ -10,7 +10,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-// Los recursos visuales conservan la identidad de las categorías heredadas.
+// Los recursos visuales identifican las categorías del catálogo.
 function imagenCategoria(nombre: string): string {
   const imagenes: Record<string, string> = {
     "Moto Urbana": "Moto_tarjeta4.png",
@@ -102,13 +102,13 @@ export default async function Home() {
       </section>
       <section className="road">
         <div>
-          <p className="eyebrow">EL CAMINO QUE YA CONOCES</p>
+          <p className="eyebrow">DESCUBRE TU PRÓXIMA RUTA</p>
           <h2>
-            La misma pasión.
+            Tu próxima aventura.
             <br />
-            Un nuevo horizonte.
+            Tu propio camino.
           </h2>
-          <p>MetalCyclse. Tu historia continúa.</p>
+          <p>Descubre la moto que va contigo.</p>
           <Link className="primary" href="/catalogo">
             Encuentra tu próxima moto
           </Link>

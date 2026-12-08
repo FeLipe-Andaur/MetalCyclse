@@ -1,8 +1,8 @@
-# Plan de modernización de MetalCyclse 2.0
+# Arquitectura y plan de desarrollo de MetalCyclse
 
 ## Arquitectura objetivo
 
-- **Tienda pública.** Next.js con App Router, React y TypeScript estricto. Tailwind y componentes de shadcn/ui para el sistema visual, Lucide para iconos, Motion con respeto a movimiento reducido y React Hook Form con Zod para formularios interactivos. La tienda conserva el logotipo y el catálogo original. El diseño usa grafito, blanco y rojo con imágenes del proyecto como elemento principal.
+- **Tienda pública.** Next.js con App Router, React y TypeScript estricto. Tailwind y componentes de shadcn/ui para el sistema visual, Lucide para iconos, Motion con respeto a movimiento reducido y React Hook Form con Zod para formularios interactivos. La identidad visual se apoya en el logotipo y el catálogo de MetalCyclse. El diseño usa grafito, blanco y rojo con imágenes del proyecto como elemento principal.
 - **Backend modular.** Django 5.2 LTS, Django REST Framework y una especificación OpenAPI bajo `/api/v1/` con Swagger. El código se organiza por dominio dentro de un solo proceso Django. Las vistas y serializadores consumen las mismas operaciones de negocio que el panel.
 - **Datos.** PostgreSQL como destino de producción. Se conservan los identificadores y relaciones del catálogo mediante migraciones y una importación validada. Los pedidos guardan instantáneas de sus líneas e importes. Los índices se eligen a partir de filtros y consultas reales.
 - **Identidad y seguridad.** Sesiones Django con CSRF, cookies HttpOnly para sesión y Secure en producción, permisos por rol y propietario, límites de frecuencia y almacenamiento de secretos por entorno. Nginx publica frontend y API bajo el mismo origen para evitar CORS abierto. La configuración de producción incluye CSP, cabeceras HTTP y DEBUG desactivado. Los controles se documentan con referencia a OWASP Top 10 y ASVS.
@@ -13,7 +13,7 @@
 
 | Fase | Entrega | Prueba de salida |
 | --- | --- | --- |
-| 1. Auditoría | Inventario, riesgos, entorno reproducible y línea base original identificada en el historial de `Fas`. | Check de Django, migraciones limpias y rutas públicas verificadas en copia temporal. |
+| 1. Auditoría | Inventario, riesgos, entorno reproducible y referencia técnica identificada en el historial de `Fas`. | Check de Django, migraciones limpias y rutas públicas verificadas en copia temporal. |
 | 2. Arquitectura | Contratos de dominio, decisiones de diseño, diagramas, estrategia de importación y primera versión del esquema. | Contratos revisados para precio, stock, cuenta y ciclo de vida del pedido. |
 | 3. Backend y datos | Django 5.2, PostgreSQL, migraciones, usuarios de Django, perfiles, marcas, catálogo, galería e inventario. | Migración nueva y ensayo de importación con datos ficticios. Pruebas de integridad y deduplicación. |
 | 4. API REST | Autenticación, catálogo, filtros, disponibilidad, API versionada, OpenAPI y Swagger. | Pruebas de contrato, paginación, permisos y respuestas de error. |
@@ -26,12 +26,12 @@
 | 11. Infraestructura | Dockerfiles, Compose, Nginx, CI y escaneo Trivy. | Construcción reproducible y arranque limpio con datos ficticios. |
 | 12. Documentación y versión | README operativo, guía de migración, documentación de API y notas de versión. | Instalación desde cero, evidencias de pruebas y creación de etiqueta local para la candidata verificable. |
 
-## Transición
+## Gestión de datos y entregas
 
-1. Continuar en `Fas` y usar el commit original `8b1fecf` como referencia histórica. Adaptar la raíz `Backend/` conforme se validen los reemplazos.
-2. Crear una copia de seguridad privada para cualquier ensayo con datos existentes. Clasificar perfiles válidos, duplicados y colisiones. Las cuentas recuperables deben restablecer su contraseña en el nuevo sistema.
+1. Integrar el desarrollo en `Fas`. Organizar los módulos de `Backend/` mediante cambios incrementales y verificables.
+2. Crear una copia de seguridad privada para cualquier ensayo con datos existentes. Clasificar perfiles válidos, duplicados y colisiones. Las cuentas recuperables deben restablecer su contraseña mediante un flujo de recuperación verificado.
 3. Usar una importación de ensayo que cuente registros, compruebe relaciones y reporte conversiones fallidas sin registrar información personal. Acordar una ventana de corte antes de importar datos reales.
 4. Retirar plantillas, scripts y activos redundantes cuando sus reemplazos pasen las pruebas funcionales. Conservar el logotipo, imágenes fuente y casos de uso registrados.
-5. Reservar `v2.0.0-rc.1` para una candidata que supere los criterios de salida. Publicar la etiqueta, la release y cualquier despliegue tras recibir autorización.
+5. Reservar `v1.0.0-rc.1` para una candidata que supere los criterios de salida. Publicar la etiqueta, la release y cualquier despliegue tras recibir autorización.
 
 [Instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation) · [Django 5.2 LTS](https://docs.djangoproject.com/en/5.2/releases/5.2/) · [Django REST Framework](https://www.django-rest-framework.org/community/release-notes/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

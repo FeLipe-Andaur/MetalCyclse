@@ -1,6 +1,6 @@
 # Seguridad de cuentas y configuración
 
-El registro utiliza usuarios Django y crea el perfil Cliente en la misma transacción. Los nombres con tildes se admiten, la fecha de nacimiento no puede ser futura y la contraseña se valida con las reglas de Django. Los correos se normalizan a minúsculas y se comprueban contra cuentas y perfiles heredados.
+El registro utiliza usuarios Django y crea el perfil Cliente en la misma transacción. Los nombres con tildes se admiten, la fecha de nacimiento no puede ser futura y la contraseña se valida con las reglas de Django. Los correos se normalizan a minúsculas y se comprueban contra cuentas y perfiles registrados.
 
 ## Migración de clientes
 
@@ -24,9 +24,9 @@ Django usa Backend/local.sqlite3 en desarrollo. DJANGO_DATABASE_PATH permite ind
 
 ## Producción y pendientes
 
-DEBUG queda desactivado por defecto. La configuración exige una clave de al menos 50 caracteres y hosts explícitos. Se activan cookies seguras, redirección HTTPS, HttpOnly para sesión y protección de contenido. HSTS no incluye subdominios ni preload hasta verificar su infraestructura. PostgreSQL, proxy, CSP, rate limiting, API y frontend nuevo siguen pendientes.
+DEBUG queda desactivado por defecto. La configuración exige una clave de al menos 50 caracteres y hosts explícitos. Se activan cookies seguras, redirección HTTPS, HttpOnly para sesión y protección de contenido. HSTS no incluye subdominios ni preload hasta verificar su infraestructura. PostgreSQL, proxy, CSP y límites de frecuencia siguen pendientes. La API del catálogo y la interfaz React están disponibles; la integración de cuentas en React sigue pendiente.
 
-Las claves publicadas anteriormente requieren rotación en sus proveedores. La base y el entorno virtual heredados siguen en el historial y en el índice, pendientes del saneamiento planificado.
+Las credenciales expuestas requieren rotación en sus proveedores. La base de datos y el entorno virtual incluidos en el repositorio deben retirarse del índice; el tratamiento del historial requiere un procedimiento específico.
 
 ## Verificación
 

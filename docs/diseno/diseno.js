@@ -1,4 +1,4 @@
-// Estos modelos ilustran la composición visual con los recursos originales del proyecto.
+// Estos modelos ilustran la composición visual con los recursos gráficos de MetalCyclse.
 const modelos = [
   { nombre: 'R15 V4', categoria: 'Deportivas', imagen: 'R15v4 Red.png' },
   { nombre: 'R7', categoria: 'Deportivas', imagen: 'R7 Azul.png' },
