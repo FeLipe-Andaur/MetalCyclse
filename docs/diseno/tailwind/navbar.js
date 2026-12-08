@@ -1,13 +1,8 @@
 const contenedorNavbar = document.getElementById('tailwind-navbar');
-const descripciones = {
-  editorial: 'Barra de ancho completo, tipografía sobria y enlaces espaciados.',
-  categorias: 'Accesos directos a las seis categorías para explorar el catálogo.',
-  isla: 'Composición compacta de bordes redondeados y cristal oscuro.',
-  comercial: 'Una línea con marca, navegación y acceso al catálogo.',
-  deportiva: 'Marca y acción en la cabecera, con una franja de navegación deportiva.',
-  central: 'Marca centrada y navegación simétrica en una segunda fila.',
-};
+const botonMenu = contenedorNavbar.querySelector('[data-menu-toggle]');
+const menuMovil = contenedorNavbar.querySelector('#mobile-nav');
 
+// La cabecera comparte el estado de sección entre escritorio y móvil.
 function marcarSeccionActiva() {
   const destino = window.location.hash || '#inicio';
   contenedorNavbar.querySelectorAll('nav a').forEach((enlace) => {
@@ -19,42 +14,15 @@ function marcarSeccionActiva() {
   });
 }
 
-function prepararMenu() {
-  const boton = contenedorNavbar.querySelector('[data-menu-toggle]');
-  const menu = contenedorNavbar.querySelector('#mobile-nav');
-  boton.addEventListener('click', () => {
-    menu.hidden = !menu.hidden;
-    boton.setAttribute('aria-expanded', String(!menu.hidden));
-  });
-  menu.querySelectorAll('a').forEach((enlace) => {
-    enlace.addEventListener('click', () => {
-      menu.hidden = true;
-      boton.setAttribute('aria-expanded', 'false');
-    });
-  });
-  contenedorNavbar.querySelectorAll('[data-nav-category]').forEach((enlace) => {
-    enlace.addEventListener('click', () => {
-      const filtro = [...document.querySelectorAll('[data-category]')].find(
-        (boton) => boton.dataset.category === enlace.dataset.navCategory
-      );
-      filtro?.click();
-    });
-  });
-  marcarSeccionActiva();
-}
-
-// Cada alternativa se monta con sus propios eventos para conservar el menú móvil.
-document.querySelectorAll('[data-tailwind-navbar]').forEach((boton) => {
-  boton.addEventListener('click', () => {
-    const opcion = boton.dataset.tailwindNavbar;
-    const plantilla = document.getElementById('navbar-' + opcion);
-    contenedorNavbar.replaceChildren(plantilla.content.cloneNode(true));
-    prepararMenu();
-    document.querySelectorAll('[data-tailwind-navbar]').forEach((item) => {
-      item.setAttribute('aria-pressed', String(item === boton));
-    });
-    document.getElementById('tailwind-navbar-description').textContent = descripciones[opcion];
+botonMenu.addEventListener('click', () => {
+  menuMovil.hidden = !menuMovil.hidden;
+  botonMenu.setAttribute('aria-expanded', String(!menuMovil.hidden));
+});
+menuMovil.querySelectorAll('a').forEach((enlace) => {
+  enlace.addEventListener('click', () => {
+    menuMovil.hidden = true;
+    botonMenu.setAttribute('aria-expanded', 'false');
   });
 });
 window.addEventListener('hashchange', marcarSeccionActiva);
-prepararMenu();
+marcarSeccionActiva();
